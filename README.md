@@ -80,8 +80,43 @@ Unityで作った2Dゲームをブラウザ向けに再現したもので、ス�
 
 ## 開発（ソースを変更する場合）
 
-TypeScriptソースは `src/` にあります（`App.tsx` がゲーム本体、
-`audio.ts` が合成音、`storage.ts` が localStorage 保存）。
+TypeScriptソースは `src/` にあります。状態はinterface、処理は関数、
+画面はコンポーネント、という方針で役割ごとに分割しています。
+
+```text
+src/
+├── App.tsx            画面管理のみ（ステージ選択／アイテム選択／バトルの切替と保存状態）
+├── main.tsx           エントリポイント（Reactのマウント）
+├── audio.ts           Web Audioによる合成音（効果音・BGM）
+├── storage.ts         localStorageへの進行状況保存
+├── style.css          Tailwind CSSとセーフエリア用ユーティリティ
+├── components/        画面コンポーネント
+│   ├── Battle.tsx       バトル画面（Canvas・入力・HUD・一時停止／結果表示）
+│   ├── StageSelect.tsx  ステージ選択画面
+│   ├── ItemSelect.tsx   アイテム選択画面
+│   └── HelpOverlay.tsx  操作説明オーバーレイ
+├── game/              ゲームの土台（定数・型・データ・共通処理）
+│   ├── constants.ts     バランス調整値・各ボスの攻撃パラメータ
+│   ├── types.ts         状態のinterface・型定義
+│   ├── data.ts          ステージ／アイテムの定義データ
+│   ├── engine.ts        ゲーム状態の初期化
+│   ├── math.ts          数学ユーティリティ
+│   ├── actions.ts       副作用ヘルパー（発射・被弾・アイテム使用など）
+│   └── bossCommon.ts    ボス共通の当たり判定（弱点・体）
+├── engine/
+│   └── step.ts        固定ステップのゲーム更新処理（物理・当たり判定）
+├── bosses/            ボスごとの攻撃処理
+│   ├── context.ts       ボス処理へ渡す共通コンテキスト
+│   ├── tomoki.ts        先鋒 TOMOKI
+│   ├── kuma.ts          次鋒 KUMA
+│   ├── matsumoto.ts     中堅 MATSUMOTO
+│   ├── honma.ts         参謀 HONMA
+│   └── hayakawa.ts      Dr.Hayakawa
+└── render/            Canvas描画
+    ├── drawGame.ts      バトル画面全体の描画
+    └── sprites.ts       キャラクター等のスプライト描画
+```
+
 変更後は [Bun](https://bun.sh) で再ビルドしてください。
 
 ```sh

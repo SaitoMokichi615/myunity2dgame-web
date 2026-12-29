@@ -40,5 +40,14 @@
   }
 }
 
+/* Safe-area padding utilities (pt-safe / pb-safe), used by the battle HUD
+   and menus so controls clear notches and home indicators. */
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
 html, body { overscroll-behavior: none; background: #0b1026; }
 body { font-family: "Hiragino Maru Gothic ProN", "Yu Gothic", system-ui, sans-serif; }
